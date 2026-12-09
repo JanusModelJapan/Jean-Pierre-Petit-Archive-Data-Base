@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>物理学者 Jean-Pierre Petit 発言アーカイブ（全267本）</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --surface: #151e32;
+    --surface2: #1e293b;
+    --border: #334155;
+    --text: #f1f5f9;
+    --text-strong: #ffffff;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-text: #7dd3fc;
+    --accent2: #a78bfa;
+    --header-bg: linear-gradient(135deg, #0b1120 0%, #1e1b4b 60%, #0f172a 100%);
+    --base-font: 15px;
+    --line-h: 1.72;
+  }
+  body.theme-light {
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --surface2: #eef2f7;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --text-strong: #020617;
+    --muted: #475569;
+    --accent: #0369a1;
+    --accent-text: #0369a1;
+    --accent2: #6d28d9;
+    --header-bg: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 60%, #f8fafc 100%);
+  }
+  body.font-large { --base-font: 18.5px; --line-h: 1.9; }
+  body.font-xlarge { --base-font: 21.5px; --line-h: 2.0; }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: var(--base-font);
+    line-height: var(--line-h);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  header {
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 32px 28px 26px;
+  }
+  .header-inner { max-width: 1040px; margin: 0 auto; }
+  header h1 {
+    margin: 0 0 10px;
+    font-size: calc(var(--base-font) * 1.55);
+    color: var(--text-strong);
+    line-height: 1.35;
+  }
+  header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: calc(var(--base-font) * 0.96);
+  }
+  .stats-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 14px;
+  }
+  .stat-card .num { font-size: calc(var(--base-font) * 1.22); font-weight: 700; color: var(--accent); }
+  .stat-card .lbl { font-size: calc(var(--base-font) * 0.78); color: var(--muted); }
+
+  .a11y-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 10px 28px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px;
+  }
+  .a11y-inner {
+    max-width: 1040px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .a11y-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .a11y-label { font-weight: 700; color: var(--muted); font-size: 13px; margin-right: 2px; }
+  .a11y-btn {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .a11y-btn.active {
+    background: var(--accent);
+    color: #0b1120;
+    border-color: var(--accent);
+  }
+  body.theme-light .a11y-btn.active { color: #ffffff; }
+
+  main {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 28px 24px 56px;
+  }
+  .db-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+  }
+  .db-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    text-decoration: none;
+    color: var(--text);
+    transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+  }
+  .db-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  }
+  .db-badge {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--surface2);
+    color: var(--accent-text);
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+  }
+  .db-card h2 {
+    margin: 0 0 10px;
+    font-size: calc(var(--base-font) * 1.2);
+    color: var(--text-strong);
+    line-height: 1.4;
+  }
+  .db-card p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: calc(var(--base-font) * 0.92);
+    flex: 1;
+  }
+  .db-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-size: calc(var(--base-font) * 0.82);
+    color: var(--muted);
+  }
+  .db-meta span {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 8px;
+  }
+  .db-cta {
+    display: inline-block;
+    text-align: center;
+    background: var(--accent);
+    color: #0b1120;
+    font-weight: 700;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: calc(var(--base-font) * 0.92);
+  }
+  body.theme-light .db-cta { color: #ffffff; }
+
+  .note-box {
+    margin-top: 26px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    color: var(--muted);
+    font-size: calc(var(--base-font) * 0.88);
+  }
+  .note-box strong { color: var(--text-strong); }
+
+  @media (max-width: 720px) {
+    header { padding: 22px 16px 18px; }
+    .a11y-bar { padding: 10px 14px; }
+    main { padding: 20px 14px 40px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <h1>物理学者 Jean-Pierre Petit 発言アーカイブ</h1>
+    <p>フランスの天体物理学者・流体力学者ジャン＝ピエール・プチ氏（Jean-Pierre Petit）が過去のインタビュー・テレビ番組・公開講演・公式YouTubeチャンネルで語ってきた内容を横断検索できるデータベースです。</p>
+    <div class="stats-bar">
+      <div class="stat-card"><div class="num">267本</div><div class="lbl">収録動画 合計</div></div>
+      <div class="stat-card"><div class="num">2,336件</div><div class="lbl">トピック別発言ヒット</div></div>
+      <div class="stat-card"><div class="num">1,601件</div><div class="lbl">エピソード記録</div></div>
+      <div class="stat-card"><div class="num">1,255件</div><div class="lbl">注目発言</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="a11y-bar" role="region" aria-label="見やすさ・老眼対応設定">
+  <div class="a11y-inner">
+    <div class="a11y-group">
+      <span class="a11y-label">👁️ 文字サイズ（老眼・スマホ対応）:</span>
+      <button class="a11y-btn" data-font="normal">標準</button>
+      <button class="a11y-btn" data-font="large">🔍 大きめ</button>
+      <button class="a11y-btn" data-font="xlarge">🔎 特大</button>
+    </div>
+    <div class="a11y-group">
+      <span class="a11y-label">🎨 配色:</span>
+      <button class="a11y-btn" data-theme="dark">🌙 ダーク</button>
+      <button class="a11y-btn" data-theme="light">☀️ ライト</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="db-grid">
+    <a class="db-card" href="db1.html">
+      <span class="db-badge">DB1 · インタビュー</span>
+      <h2>大解剖 &amp; インタビュー発言アーカイブ</h2>
+      <p>7領域のアカデミック大解剖（JANUS宇宙論・MHD・数学/トポロジー・UMMO・哲学など）に加え、全86本のインタビュー動画をトピック別・年代順エピソード・注目発言から検索できます。</p>
+      <div class="db-meta">
+        <span>📺 動画 86本</span>
+        <span>🎓 7領域大解剖</span>
+        <span>📖 エピソード 642件</span>
+      </div>
+      <span class="db-cta">DB1 を開く →</span>
+    </a>
+
+    <a class="db-card" href="db2.html">
+      <span class="db-badge">DB2 · テレビ・講演</span>
+      <h2>テレビ番組・公開講演アーカイブ</h2>
+      <p>過去のTV出演・学会発表・公開講演・MHD実験デモンストレーションなど全43本を収録。トピック別マップや年代順エピソードで発言を辿れます。</p>
+      <div class="db-meta">
+        <span>📺 動画 43本</span>
+        <span>🎯 発言ヒット 281件</span>
+        <span>📖 エピソード 226件</span>
+      </div>
+      <span class="db-cta">DB2 を開く →</span>
+    </a>
+
+    <a class="db-card" href="db3.html">
+      <span class="db-badge">DB3 · 公式チャンネル</span>
+      <h2>公式YouTubeチャンネル発言アーカイブ</h2>
+      <p>J.-P. Petit氏本人の公式チャンネル動画138本を網羅。JANUSモデル・Plugstar・ITER批判・MHD・科学界との論争などの詳細な解説を横断検索できます。</p>
+      <div class="db-meta">
+        <span>📺 動画 138本</span>
+        <span>🎯 発言ヒット 1,013件</span>
+        <span>📖 エピソード 733件</span>
+      </div>
+      <span class="db-cta">DB3 を開く →</span>
+    </a>
+  </div>
+
+  <div class="note-box">
+    <strong>💡 使い方ヒント:</strong> 各データベース内のタイムスタンプ（▶ 00:00 等）をクリックすると、YouTubeの該当箇所から直接再生できます。また、上で設定した文字サイズとダーク／ライト配色は3つのデータベースすべてに引き継がれます。
+  </div>
+</main>
+
+<script>
+(function() {
+  function applyA11y(fontMode, themeMode) {
+    document.body.classList.remove('font-large', 'font-xlarge', 'theme-light');
+    if (fontMode === 'large') document.body.classList.add('font-large');
+    if (fontMode === 'xlarge') document.body.classList.add('font-xlarge');
+    if (themeMode === 'light') document.body.classList.add('theme-light');
+    document.querySelectorAll('.a11y-btn[data-font]').forEach(b => b.classList.toggle('active', b.dataset.font === fontMode));
+    document.querySelectorAll('.a11y-btn[data-theme]').forEach(b => b.classList.toggle('active', b.dataset.theme === themeMode));
+    try {
+      localStorage.setItem('jpp_db_font_mode', fontMode);
+      localStorage.setItem('jpp_db_theme', themeMode);
+    } catch (e) {}
+  }
+  let curFont = 'normal', curTheme = 'dark';
+  try {
+    curFont = localStorage.getItem('jpp_db_font_mode') || 'normal';
+    curTheme = localStorage.getItem('jpp_db_theme') || 'dark';
+  } catch (e) {}
+  applyA11y(curFont, curTheme);
+  document.querySelectorAll('.a11y-btn[data-font]').forEach(b => b.addEventListener('click', () => { curFont = b.dataset.font; applyA11y(curFont, curTheme); }));
+  document.querySelectorAll('.a11y-btn[data-theme]').forEach(b => b.addEventListener('click', () => { curTheme = b.dataset.theme; applyA11y(curFont, curTheme); }));
+})();
+</script>
+</body>
+</html>
