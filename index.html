@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jean-Pierre Petit 発言アーカイブ (267 Videos)</title>
+<title>Jean-Pierre Petit 発言アーカイブ (全267本)</title>
 <style>
   :root {
     --bg: #0b1120;
@@ -94,11 +94,32 @@
     padding: 32px 28px 26px;
   }
   .header-inner { max-width: 1040px; margin: 0 auto; }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
   header h1 {
-    margin: 0 0 10px;
+    margin: 0;
     font-size: calc(var(--base-font) * 1.55);
     color: var(--text-strong);
     line-height: 1.35;
+  }
+  .updated-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: calc(var(--base-font) * 0.8);
+    font-weight: 600;
+    white-space: nowrap;
   }
   header p {
     margin: 0;
@@ -175,7 +196,6 @@
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 22px;
-    text-decoration: none;
     color: var(--text);
     transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
   }
@@ -222,8 +242,13 @@
     border-radius: 6px;
     padding: 3px 8px;
   }
+  .card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
   .db-cta {
-    display: inline-block;
+    display: block;
     text-align: center;
     background: var(--accent);
     color: #0b1120;
@@ -231,11 +256,76 @@
     padding: 10px 14px;
     border-radius: 10px;
     font-size: calc(var(--base-font) * 0.92);
+    text-decoration: none;
+    transition: opacity 0.15s;
   }
+  .db-cta:hover { opacity: 0.92; }
   body.theme-light .db-cta { color: #ffffff; }
 
+  .yt-link-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--surface2);
+    color: var(--text-strong);
+    border: 1px solid rgba(255, 0, 0, 0.45);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-weight: 700;
+    font-size: calc(var(--base-font) * 0.84);
+    text-decoration: none;
+    transition: all 0.15s;
+  }
+  .yt-link-btn:hover {
+    border-color: #ff0000;
+    background: rgba(255, 0, 0, 0.12);
+  }
+  .yt-icon { flex-shrink: 0; display: inline-block; }
+
+  .section-box {
+    margin-top: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 22px;
+  }
+  .section-box h3 {
+    margin: 0 0 10px;
+    font-size: calc(var(--base-font) * 1.04);
+    color: var(--text-strong);
+  }
+  .section-box p {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: calc(var(--base-font) * 0.88);
+  }
+  .ext-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .ext-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface2);
+    color: var(--text-strong);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-weight: 700;
+    font-size: calc(var(--base-font) * 0.9);
+    text-decoration: none;
+    transition: all 0.15s;
+  }
+  .ext-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent-text);
+  }
+
   .note-box {
-    margin-top: 26px;
+    margin-top: 20px;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
@@ -257,21 +347,24 @@
 <body class="notranslate">
 <div class="site-nav" role="navigation" aria-label="Navigation">
   <div class="site-nav-links">
-    <a href="index.html" class="current" data-i18n="nav_home">トップ</a>
-    <a href="db1.html" data-i18n="nav_db1">DB1: インタビュー (86)</a>
-    <a href="db2.html" data-i18n="nav_db2">DB2: TV・講演 (43)</a>
-    <a href="db3.html" data-i18n="nav_db3">DB3: 公式チャンネル (138)</a>
+    <a href="index.html" class="current" data-i18n="nav_home">🏠 トップ</a>
+    <a href="db1.html" data-i18n="nav_db1">📺 DB1: インタビュー (86)</a>
+    <a href="db2.html" data-i18n="nav_db2">📺 DB2: TV・講演 (43)</a>
+    <a href="db3.html" data-i18n="nav_db3">📺 DB3: 公式チャンネル (138)</a>
   </div>
   <div class="site-nav-lang" role="group" aria-label="Language">
-    <button type="button" class="lang-btn" data-lang="ja">日本語</button>
-    <button type="button" class="lang-btn" data-lang="en">English</button>
-    <button type="button" class="lang-btn" data-lang="fr">Français</button>
+    <button type="button" class="lang-btn" data-lang="ja">🇯🇵 日本語</button>
+    <button type="button" class="lang-btn" data-lang="en">🇬🇧 English</button>
+    <button type="button" class="lang-btn" data-lang="fr">🇫🇷 Français</button>
   </div>
 </div>
 
 <header>
   <div class="header-inner">
-    <h1 data-i18n="title">物理学者 Jean-Pierre Petit 発言アーカイブ</h1>
+    <div class="header-top">
+      <h1 data-i18n="title">物理学者 Jean-Pierre Petit 発言アーカイブ</h1>
+      <span class="updated-badge" data-i18n="last_updated">📅 最終更新日: 2026年12月8日</span>
+    </div>
     <p data-i18n="subtitle">フランスの天体物理学者・流体力学者ジャン＝ピエール・プチ氏（Jean-Pierre Petit）が過去のインタビュー・テレビ番組・公開講演・公式YouTubeチャンネルで語ってきた内容を横断検索できるデータベースです。</p>
     <div class="stats-bar">
       <div class="stat-card"><div class="num">267</div><div class="lbl" data-i18n="stat_videos">収録動画 合計</div></div>
@@ -285,175 +378,227 @@
 <div class="a11y-bar" role="region" aria-label="Display settings">
   <div class="a11y-inner">
     <div class="a11y-group">
-      <span class="a11y-label" data-i18n="font_label">文字サイズ:</span>
+      <span class="a11y-label" data-i18n="font_label">👁️ 文字サイズ:</span>
       <button class="a11y-btn" data-font="normal" data-i18n="font_normal">標準</button>
-      <button class="a11y-btn" data-font="large" data-i18n="font_large">大</button>
-      <button class="a11y-btn" data-font="xlarge" data-i18n="font_xlarge">特大</button>
+      <button class="a11y-btn" data-font="large" data-i18n="font_large">🔍 大</button>
+      <button class="a11y-btn" data-font="xlarge" data-i18n="font_xlarge">🔎 特大</button>
     </div>
     <div class="a11y-group">
-      <span class="a11y-label" data-i18n="theme_label">配色:</span>
-      <button class="a11y-btn" data-theme="dark" data-i18n="theme_dark">ダーク</button>
-      <button class="a11y-btn" data-theme="light" data-i18n="theme_light">ライト</button>
+      <span class="a11y-label" data-i18n="theme_label">🎨 配色:</span>
+      <button class="a11y-btn" data-theme="dark" data-i18n="theme_dark">🌙 ダーク</button>
+      <button class="a11y-btn" data-theme="light" data-i18n="theme_light">☀️ ライト</button>
     </div>
   </div>
 </div>
 
 <main>
   <div class="db-grid">
-    <a class="db-card" href="db1.html">
-      <span class="db-badge" data-i18n="c1_badge">DB1 · インタビュー</span>
+    <div class="db-card">
+      <span class="db-badge" data-i18n="c1_badge">🎙️ DB1 · インタビュー</span>
       <h2 data-i18n="c1_title">研究解説 &amp; インタビュー発言アーカイブ</h2>
       <p data-i18n="c1_desc">7領域の研究解説（JANUS宇宙論・MHD・数学/トポロジー・UMMO・哲学など）に加え、全86本のインタビュー動画をトピック別・年代順エピソード・注目発言から検索できます。</p>
       <div class="db-meta">
-        <span data-i18n="c1_m1">動画 86本</span>
-        <span data-i18n="c1_m2">7領域解説</span>
-        <span data-i18n="c1_m3">エピソード 642件</span>
+        <span data-i18n="c1_m1">📺 動画 86本</span>
+        <span data-i18n="c1_m2">🎓 7領域解説</span>
+        <span data-i18n="c1_m3">📖 エピソード 642件</span>
       </div>
-      <span class="db-cta" data-i18n="c1_cta">DB1 を開く →</span>
-    </a>
+      <div class="card-actions">
+        <a class="db-cta" href="db1.html" data-i18n="c1_cta">DB1 を開く →</a>
+        <a class="yt-link-btn" href="https://youtube.com/playlist?list=PLEJmHPgMLM_4&si=jMME5UOCh7dxrnCx" target="_blank" rel="noopener">
+          <svg class="yt-icon" viewBox="0 0 28 20" width="22" height="16" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><polygon points="11,5.5 11,14.5 19.5,10" fill="#FFFFFF"/></svg>
+          <span data-i18n="yt_db1">YouTube プレイリスト（インタビュー系）</span> ↗
+        </a>
+      </div>
+    </div>
 
-    <a class="db-card" href="db2.html">
-      <span class="db-badge" data-i18n="c2_badge">DB2 · テレビ・講演</span>
+    <div class="db-card">
+      <span class="db-badge" data-i18n="c2_badge">📺 DB2 · テレビ・講演</span>
       <h2 data-i18n="c2_title">テレビ番組・公開講演アーカイブ</h2>
       <p data-i18n="c2_desc">過去のTV出演・学会発表・公開講演・MHD実験デモンストレーションなど全43本を収録。トピック別マップや年代順エピソードで発言を辿れます。</p>
       <div class="db-meta">
-        <span data-i18n="c2_m1">動画 43本</span>
-        <span data-i18n="c2_m2">発言記録 281件</span>
-        <span data-i18n="c2_m3">エピソード 226件</span>
+        <span data-i18n="c2_m1">📺 動画 43本</span>
+        <span data-i18n="c2_m2">🎯 発言記録 281件</span>
+        <span data-i18n="c2_m3">📖 エピソード 226件</span>
       </div>
-      <span class="db-cta" data-i18n="c2_cta">DB2 を開く →</span>
-    </a>
+      <div class="card-actions">
+        <a class="db-cta" href="db2.html" data-i18n="c2_cta">DB2 を開く →</a>
+        <a class="yt-link-btn" href="https://youtube.com/playlist?list=PLW3_zGV9ur74&si=LTbGUsEBhitJPriv" target="_blank" rel="noopener">
+          <svg class="yt-icon" viewBox="0 0 28 20" width="22" height="16" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><polygon points="11,5.5 11,14.5 19.5,10" fill="#FFFFFF"/></svg>
+          <span data-i18n="yt_db2">YouTube プレイリスト（テレビ・講演系）</span> ↗
+        </a>
+      </div>
+    </div>
 
-    <a class="db-card" href="db3.html">
-      <span class="db-badge" data-i18n="c3_badge">DB3 · 公式チャンネル</span>
+    <div class="db-card">
+      <span class="db-badge" data-i18n="c3_badge">🎬 DB3 · 公式チャンネル</span>
       <h2 data-i18n="c3_title">公式YouTubeチャンネル発言アーカイブ</h2>
       <p data-i18n="c3_desc">J.-P. Petit氏本人の公式チャンネル動画138本を網羅。JANUSモデル・Plugstar・ITER批判・MHD・科学界との論争などの詳細な解説を横断検索できます。</p>
       <div class="db-meta">
-        <span data-i18n="c3_m1">動画 138本</span>
-        <span data-i18n="c3_m2">発言記録 1,013件</span>
-        <span data-i18n="c3_m3">エピソード 733件</span>
+        <span data-i18n="c3_m1">📺 動画 138本</span>
+        <span data-i18n="c3_m2">🎯 発言記録 1,013件</span>
+        <span data-i18n="c3_m3">📖 エピソード 733件</span>
       </div>
-      <span class="db-cta" data-i18n="c3_cta">DB3 を開く →</span>
-    </a>
+      <div class="card-actions">
+        <a class="db-cta" href="db3.html" data-i18n="c3_cta">DB3 を開く →</a>
+        <a class="yt-link-btn" href="https://www.youtube.com/@Jean-Pierre-PETIT" target="_blank" rel="noopener">
+          <svg class="yt-icon" viewBox="0 0 28 20" width="22" height="16" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><polygon points="11,5.5 11,14.5 19.5,10" fill="#FFFFFF"/></svg>
+          <span data-i18n="yt_db3">YouTube 公式チャンネル（@Jean-Pierre-PETIT）</span> ↗
+        </a>
+      </div>
+    </div>
   </div>
 
   <div class="note-box">
-    <strong data-i18n="note_title">使い方:</strong> <span data-i18n="note_body">各データベース内のタイムスタンプ（▶ 00:00 等）をクリックすると、YouTubeの該当箇所から直接再生できます。右上の言語切替、文字サイズ、配色設定は3つのデータベースすべてに引き継がれます。フランス語表示では動画タイトルと本人の発言引用（原文）をそのまま保持します。</span>
+    <strong data-i18n="note_title">💡 使い方・補足:</strong>
+    <span data-i18n="note_body">各データベース内のタイムスタンプ（▶ 00:00 等）をクリックすると、YouTubeの該当箇所から直接再生できます。YouTubeプレイリストには一部動画の重複や欠けがある場合があります。右上の言語切替、文字サイズ、配色設定は3つのデータベースすべてに引き継がれ、フランス語表示では動画タイトルと本人の発言引用（原文）をそのまま保持します。</span>
   </div>
+
+  <section class="section-box">
+    <h3 data-i18n="links_title">🌐 関連サイト・お問い合わせ</h3>
+    <p data-i18n="links_desc">本アーカイブの公開元サイト（Janus Model Japan）およびお問い合わせフォームはこちらです。</p>
+    <div class="ext-links">
+      <a class="ext-btn" href="https://janusmodel-japan.blogspot.com/" target="_blank" rel="noopener" data-i18n="link_site">🌐 Janus Model Japan 公式サイト ↗</a>
+      <a class="ext-btn" href="https://janusmodel-japan.blogspot.com/2025/04/blog-post_22.html" target="_blank" rel="noopener" data-i18n="link_contact">✉️ お問い合わせフォーム ↗</a>
+    </div>
+  </section>
 </main>
 
 <script>
 const STRINGS = {
   ja: {
     page_title: "物理学者 Jean-Pierre Petit 発言アーカイブ (全267本)",
-    nav_home: "トップ",
-    nav_db1: "DB1: インタビュー (86)",
-    nav_db2: "DB2: TV・講演 (43)",
-    nav_db3: "DB3: 公式チャンネル (138)",
+    nav_home: "🏠 トップ",
+    nav_db1: "📺 DB1: インタビュー (86)",
+    nav_db2: "📺 DB2: TV・講演 (43)",
+    nav_db3: "📺 DB3: 公式チャンネル (138)",
     title: "物理学者 Jean-Pierre Petit 発言アーカイブ",
+    last_updated: "📅 最終更新日: 2026年12月8日",
     subtitle: "フランスの天体物理学者・流体力学者ジャン＝ピエール・プチ氏（Jean-Pierre Petit）が過去のインタビュー・テレビ番組・公開講演・公式YouTubeチャンネルで語ってきた内容を横断検索できるデータベースです。",
     stat_videos: "収録動画 合計",
     stat_hits: "トピック別発言",
     stat_eps: "エピソード記録",
     stat_nots: "注目発言",
-    font_label: "文字サイズ:",
+    font_label: "👁️ 文字サイズ:",
     font_normal: "標準",
-    font_large: "大",
-    font_xlarge: "特大",
-    theme_label: "配色:",
-    theme_dark: "ダーク",
-    theme_light: "ライト",
-    c1_badge: "DB1 · インタビュー",
+    font_large: "🔍 大",
+    font_xlarge: "🔎 特大",
+    theme_label: "🎨 配色:",
+    theme_dark: "🌙 ダーク",
+    theme_light: "☀️ ライト",
+    c1_badge: "🎙️ DB1 · インタビュー",
     c1_title: "研究解説 & インタビュー発言アーカイブ",
     c1_desc: "7領域の研究解説（JANUS宇宙論・MHD・数学/トポロジー・UMMO・哲学など）に加え、全86本のインタビュー動画をトピック別・年代順エピソード・注目発言から検索できます。",
-    c1_m1: "動画 86本", c1_m2: "7領域解説", c1_m3: "エピソード 642件",
+    c1_m1: "📺 動画 86本", c1_m2: "🎓 7領域解説", c1_m3: "📖 エピソード 642件",
     c1_cta: "DB1 を開く →",
-    c2_badge: "DB2 · テレビ・講演",
+    yt_db1: "YouTube プレイリスト（インタビュー系）",
+    c2_badge: "📺 DB2 · テレビ・講演",
     c2_title: "テレビ番組・公開講演アーカイブ",
     c2_desc: "過去のTV出演・学会発表・公開講演・MHD実験デモンストレーションなど全43本を収録。トピック別マップや年代順エピソードで発言を辿れます。",
-    c2_m1: "動画 43本", c2_m2: "発言記録 281件", c2_m3: "エピソード 226件",
+    c2_m1: "📺 動画 43本", c2_m2: "🎯 発言記録 281件", c2_m3: "📖 エピソード 226件",
     c2_cta: "DB2 を開く →",
-    c3_badge: "DB3 · 公式チャンネル",
+    yt_db2: "YouTube プレイリスト（テレビ・講演系）",
+    c3_badge: "🎬 DB3 · 公式チャンネル",
     c3_title: "公式YouTubeチャンネル発言アーカイブ",
     c3_desc: "J.-P. Petit氏本人の公式チャンネル動画138本を網羅。JANUSモデル・Plugstar・ITER批判・MHD・科学界との論争などの詳細な解説を横断検索できます。",
-    c3_m1: "動画 138本", c3_m2: "発言記録 1,013件", c3_m3: "エピソード 733件",
+    c3_m1: "📺 動画 138本", c3_m2: "🎯 発言記録 1,013件", c3_m3: "📖 エピソード 733件",
     c3_cta: "DB3 を開く →",
-    note_title: "使い方:",
-    note_body: "各データベース内のタイムスタンプ（▶ 00:00 等）をクリックすると、YouTubeの該当箇所から直接再生できます。右上の言語切替、文字サイズ、配色設定は3つのデータベースすべてに引き継がれます。フランス語表示では動画タイトルと本人の発言引用（原文）をそのまま保持します。"
+    yt_db3: "YouTube 公式チャンネル（@Jean-Pierre-PETIT）",
+    note_title: "💡 使い方・補足:",
+    note_body: "各データベース内のタイムスタンプ（▶ 00:00 等）をクリックすると、YouTubeの該当箇所から直接再生できます。YouTubeプレイリストには一部動画の重複や欠けがある場合があります。右上の言語切替、文字サイズ、配色設定は3つのデータベースすべてに引き継がれ、フランス語表示では動画タイトルと本人の発言引用（原文）をそのまま保持します。",
+    links_title: "🌐 関連サイト・お問い合わせ",
+    links_desc: "本アーカイブの公開元サイト（Janus Model Japan）およびお問い合わせフォームはこちらです。",
+    link_site: "🌐 Janus Model Japan 公式サイト ↗",
+    link_contact: "✉️ お問い合わせフォーム ↗"
   },
   en: {
     page_title: "Jean-Pierre Petit Statement Archive (267 Videos)",
-    nav_home: "Home",
-    nav_db1: "DB1: Interviews (86)",
-    nav_db2: "DB2: TV & Lectures (43)",
-    nav_db3: "DB3: Official Channel (138)",
+    nav_home: "🏠 Home",
+    nav_db1: "📺 DB1: Interviews (86)",
+    nav_db2: "📺 DB2: TV & Lectures (43)",
+    nav_db3: "📺 DB3: Official Channel (138)",
     title: "Jean-Pierre Petit Statement Archive",
+    last_updated: "📅 Last updated: December 8, 2026",
     subtitle: "A searchable database covering 267 videos of French astrophysicist and fluid dynamicist Jean-Pierre Petit across interviews, television appearances, public lectures, and his official YouTube channel.",
     stat_videos: "Total Videos",
     stat_hits: "Topic Entries",
     stat_eps: "Episodes",
     stat_nots: "Notable Statements",
-    font_label: "Font size:",
+    font_label: "👁️ Font size:",
     font_normal: "Normal",
-    font_large: "Large",
-    font_xlarge: "XL",
-    theme_label: "Theme:",
-    theme_dark: "Dark",
-    theme_light: "Light",
-    c1_badge: "DB1 · Interviews",
+    font_large: "🔍 Large",
+    font_xlarge: "🔎 XL",
+    theme_label: "🎨 Theme:",
+    theme_dark: "🌙 Dark",
+    theme_light: "☀️ Light",
+    c1_badge: "🎙️ DB1 · Interviews",
     c1_title: "Research Overview & Interview Archive",
     c1_desc: "Includes a 7-domain technical overview (Janus cosmology, MHD, geometry/topology, UMMO, philosophy) plus 86 interview videos indexed by topic, chronological episodes, and notable statements.",
-    c1_m1: "86 Videos", c1_m2: "7 Domains", c1_m3: "642 Episodes",
+    c1_m1: "📺 86 Videos", c1_m2: "🎓 7 Domains", c1_m3: "📖 642 Episodes",
     c1_cta: "Open DB1 →",
-    c2_badge: "DB2 · TV & Lectures",
+    yt_db1: "YouTube Playlist (Interviews)",
+    c2_badge: "📺 DB2 · TV & Lectures",
     c2_title: "TV Appearances & Public Lectures Archive",
     c2_desc: "43 television appearances, academic talks, public conferences, and MHD demonstrations, searchable via topic maps and chronological episodes.",
-    c2_m1: "43 Videos", c2_m2: "281 Entries", c2_m3: "226 Episodes",
+    c2_m1: "📺 43 Videos", c2_m2: "🎯 281 Entries", c2_m3: "📖 226 Episodes",
     c2_cta: "Open DB2 →",
-    c3_badge: "DB3 · Official Channel",
+    yt_db2: "YouTube Playlist (TV & Lectures)",
+    c3_badge: "🎬 DB3 · Official Channel",
     c3_title: "Official YouTube Channel Archive",
     c3_desc: "138 videos from Jean-Pierre Petit's official channel covering the Janus cosmological model, Plugstar, ITER critique, MHD, and debates with mainstream physics.",
-    c3_m1: "138 Videos", c3_m2: "1,013 Entries", c3_m3: "733 Episodes",
+    c3_m1: "📺 138 Videos", c3_m2: "🎯 1,013 Entries", c3_m3: "📖 733 Episodes",
     c3_cta: "Open DB3 →",
-    note_title: "Guide:",
-    note_body: "Click any timestamp (▶ 00:00) inside the databases to jump directly to that moment on YouTube. Language, font size, and theme settings carry over across all three databases. Original French video titles are preserved."
+    yt_db3: "Official YouTube Channel (@Jean-Pierre-PETIT)",
+    note_title: "💡 Guide & Notes:",
+    note_body: "Click any timestamp (▶ 00:00) inside the databases to jump directly to that moment on YouTube. The YouTube playlists may contain minor duplicates or missing videos. Language, font size, and theme settings carry over across all three databases, and original French video titles are preserved.",
+    links_title: "🌐 Website & Contact",
+    links_desc: "Visit the Janus Model Japan website or reach out via the contact form.",
+    link_site: "🌐 Janus Model Japan Website ↗",
+    link_contact: "✉️ Contact Form ↗"
   },
   fr: {
     page_title: "Archive des déclarations de Jean-Pierre Petit (267 vidéos)",
-    nav_home: "Accueil",
-    nav_db1: "DB1 : Interviews (86)",
-    nav_db2: "DB2 : TV & Conférences (43)",
-    nav_db3: "DB3 : Chaîne officielle (138)",
+    nav_home: "🏠 Accueil",
+    nav_db1: "📺 DB1 : Interviews (86)",
+    nav_db2: "📺 DB2 : TV & Conférences (43)",
+    nav_db3: "📺 DB3 : Chaîne officielle (138)",
     title: "Archive des déclarations de Jean-Pierre Petit",
+    last_updated: "📅 Dernière mise à jour : 8 décembre 2026",
     subtitle: "Base de données interrogeable recensant 267 vidéos de l'astrophysicien et spécialiste de mécanique des fluides Jean-Pierre Petit : interviews, émissions télévisées, conférences publiques et chaîne YouTube officielle.",
     stat_videos: "Vidéos au total",
     stat_hits: "Mentions par thème",
     stat_eps: "Épisodes",
     stat_nots: "Déclarations marquantes",
-    font_label: "Taille du texte :",
+    font_label: "👁️ Taille du texte :",
     font_normal: "Normale",
-    font_large: "Grande",
-    font_xlarge: "Très grande",
-    theme_label: "Thème :",
-    theme_dark: "Sombre",
-    theme_light: "Clair",
-    c1_badge: "DB1 · Interviews",
+    font_large: "🔍 Grande",
+    font_xlarge: "🔎 Très grande",
+    theme_label: "🎨 Thème :",
+    theme_dark: "🌙 Sombre",
+    theme_light: "☀️ Clair",
+    c1_badge: "🎙️ DB1 · Interviews",
     c1_title: "Synthèse de recherche & Archive d'interviews",
     c1_desc: "Comprend une synthèse en 7 domaines (cosmologie Janus, MHD, géométrie/topologie, UMMO, philosophie) ainsi que 86 interviews classées par thème, épisodes chronologiques et déclarations marquantes.",
-    c1_m1: "86 vidéos", c1_m2: "7 domaines", c1_m3: "642 épisodes",
+    c1_m1: "📺 86 vidéos", c1_m2: "🎓 7 domaines", c1_m3: "📖 642 épisodes",
     c1_cta: "Ouvrir DB1 →",
-    c2_badge: "DB2 · TV & Conférences",
+    yt_db1: "Playlist YouTube (Interviews)",
+    c2_badge: "📺 DB2 · TV & Conférences",
     c2_title: "Archive des émissions TV & Conférences publiques",
     c2_desc: "43 passages télévisés, colloques, conférences publiques et démonstrations MHD, consultables par carte thématique et chronologie.",
-    c2_m1: "43 vidéos", c2_m2: "281 mentions", c2_m3: "226 épisodes",
+    c2_m1: "📺 43 vidéos", c2_m2: "🎯 281 mentions", c2_m3: "📖 226 épisodes",
     c2_cta: "Ouvrir DB2 →",
-    c3_badge: "DB3 · Chaîne officielle",
+    yt_db2: "Playlist YouTube (TV & Conférences)",
+    c3_badge: "🎬 DB3 · Chaîne officielle",
     c3_title: "Archive de la chaîne YouTube officielle",
     c3_desc: "138 vidéos de la chaîne officielle de Jean-Pierre Petit portant sur le modèle cosmologique Janus, Plugstar, la critique d'ITER, la MHD et les débats scientifiques.",
-    c3_m1: "138 vidéos", c3_m2: "1 013 mentions", c3_m3: "733 épisodes",
+    c3_m1: "📺 138 vidéos", c3_m2: "🎯 1 013 mentions", c3_m3: "📖 733 épisodes",
     c3_cta: "Ouvrir DB3 →",
-    note_title: "Mode d'emploi :",
-    note_body: "Cliquez sur un repère temporel (▶ 00:00) pour lancer la vidéo YouTube au moment exact. La langue, la taille du texte et le thème sont conservés entre les trois bases. En version française, les titres originaux et les citations originales en français sont préservés tels quels."
+    yt_db3: "Chaîne YouTube officielle (@Jean-Pierre-PETIT)",
+    note_title: "💡 Mode d'emploi & Notes :",
+    note_body: "Cliquez sur un repère temporel (▶ 00:00) pour lancer la vidéo YouTube au moment exact. Les playlists YouTube peuvent comporter quelques doublons ou vidéos manquantes. La langue, la taille du texte et le thème sont conservés entre les trois bases, et les titres ainsi que les citations originales en français sont préservés tels quels.",
+    links_title: "🌐 Site associé & Contact",
+    links_desc: "Accédez au site Janus Model Japan ou au formulaire de contact.",
+    link_site: "🌐 Site Janus Model Japan ↗",
+    link_contact: "✉️ Formulaire de contact ↗"
   }
 };
 
